@@ -1,0 +1,38 @@
+import streamlit as st
+
+st.title("🎯 Crazy Time Live Predictor")
+
+st.markdown("""
+এই টুলে তুমি একটার পর একটা Crazy Time গেমের ফলাফল ইনপুট দিবে,
+এবং সাথে সাথে প্রেডিকশন আপডেট পাবে।
+
+**সংকেত:**
+- 1, 2, 5, 10 → সাধারণ সংখ্যা
+- CF = Coin Flip
+- CH = Cash Hunt
+- PA = Pachinko
+- CT = Crazy Time
+""")
+
+# Prediction function
+def crazy_time_predict(history):
+    small = ['1', '2']
+    big = ['5', '10', 'CF', 'CH', 'PA', 'CT']
+
+    if len(history) < 3:
+        return "🔍 আরও কিছু ডেটা দিন অনুমানের জন্য।"
+
+    last = history[-1]
+    recent_small = sum(1 for h in history[-5:] if h in small)
+    recent_big = sum(1 for h in history[-5:] if h in big)
+
+    if recent_small >= 4:
+        return "🟢 অনুমান: বড় সংখ্যা বা বোনাস আসতে পারে"
+    elif recent_big >= 3:
+        return "🔴 অনুমান: ছোট সংখ্যা আসতে পারে"
+    elif last in small:
+        return "🟡 অনুমান: বোনাস বা বড় সংখ্যা আসতে পারে"
+    else:
+        return "🟡 নিরপেক্ষ — স্পষ্ট প্যাটার্ন নেই"
+
+# Session state to store hi
